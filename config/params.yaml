@@ -1,0 +1,20 @@
+# Option parameters
+S0: 100.0       # initial stock price
+K: 100.0        # strike price
+r: 0.05         # risk-free rate (annualised)
+T: 1.0          # time to expiry (years)
+sigma: 0.20     # GBM volatility
+
+# Simulation
+n_steps: 50     # number of time steps
+n_paths: 100000 # number of Monte Carlo paths
+
+# LSM regression
+poly_degree: 3  # Laguerre polynomial degree
+
+# Heston parameters
+v0: 0.04        # initial variance (= sigma^2 for comparison)
+kappa: 2.0      # mean-reversion speed
+theta: 0.04     # long-run variance
+xi: 0.3         # vol-of-vol
+rho: -0.7       # correlation between stock and variance Brownians
