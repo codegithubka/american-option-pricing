@@ -17,6 +17,7 @@ def simulate_paths(
     n_steps: int,
     n_paths: int,
     seed: int | None = None,
+    antithetic: bool = False,
 ) -> np.ndarray:
     """
     Simulate GBM paths under the risk-neutral measure.
@@ -34,9 +35,13 @@ def simulate_paths(
     n_steps : int
         Number of time steps.
     n_paths : int
-        Number of Monte Carlo paths.
+        Number of Monte Carlo paths.  Must be even when antithetic=True.
     seed : int, optional
         RNG seed for reproducibility.
+    antithetic : bool, optional
+        If True, use antithetic variates: draw n_paths//2 base normals Z and
+        stack them with -Z, producing n_paths paths total.  The first half are
+        the original paths; the second half are the mirrored paths.
 
     Returns
     -------
@@ -44,6 +49,9 @@ def simulate_paths(
         Simulated stock prices.  Column 0 is S0 for every path;
         column k is the price at time k*dt.
     """
+    if antithetic and n_paths % 2 != 0:
+        raise ValueError("n_paths must be even when antithetic=True")
+
     rng = np.random.default_rng(seed)
     dt = T / n_steps
 
@@ -52,7 +60,12 @@ def simulate_paths(
     diffusion = sigma * np.sqrt(dt)              # scalar
 
     # Draw all increments at once: shape (n_paths, n_steps)
-    Z = rng.standard_normal((n_paths, n_steps))
+    if antithetic:
+        n_base = n_paths // 2
+        Z_base = rng.standard_normal((n_base, n_steps))
+        Z = np.concatenate([Z_base, -Z_base], axis=0)
+    else:
+        Z = rng.standard_normal((n_paths, n_steps))
     log_increments = drift + diffusion * Z       # (n_paths, n_steps)
 
     # Cumulative sum to get log(S_k / S_0), then exponentiate

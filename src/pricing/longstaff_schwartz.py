@@ -165,4 +165,10 @@ def lsm_price(
     price = float(np.mean(pv))
     se = float(np.std(pv) / np.sqrt(n_paths))
 
-    return {"price": price, "se": se, "exercise_boundary": exercise_boundary}
+    return {
+        "price": price,
+        "se": se,
+        "exercise_boundary": exercise_boundary,
+        # Per-path discounted cashflows (needed for control variate estimation)
+        "cashflows": pv,
+    }
