@@ -49,7 +49,7 @@ def _basis_matrix(S: np.ndarray, basis: str, degree: int) -> np.ndarray:
         x = S / K_norm
         w = np.exp(-x / 2)
 
-        # Standard (non-weighted) Laguerre polynomials L_0 ... L_3
+        # Standard (non-weighted) Laguerre polynomials L_0 ... L_3 # (we only need up to degree 3 for the original paper, but we can extend if needed)
         laguerre_polys = [
             np.ones(n),                              # L_0 = 1
             1.0 - x,                                 # L_1 = 1 - x

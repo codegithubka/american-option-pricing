@@ -1,1 +1,20 @@
+
+# Cache files
+__pycache__/
+# Byte-compiled files
+*.pyc
+# Distribution files
+dist/
+build/
+# Virtual environment
 venv/
+# IDE files
+.idea/
+# Logs
+*.log
+# Environment variables
+.env
+# ipynb checkpoints
+.ipynb_checkpoints/
+# Jupyter Notebook outputs
+*.ipynb
