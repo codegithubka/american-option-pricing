@@ -18,3 +18,5 @@ venv/
 .ipynb_checkpoints/
 # Jupyter Notebook outputs
 *.ipynb
+__pycache__/
+venv/
