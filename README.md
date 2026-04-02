@@ -1,19 +1,17 @@
-# American Option Pricing via Longstaff-Schwartz Monte Carlo
+## American Option Pricing via Longstaff-Schwartz Monte Carlo
 
 This project implements and benchmarks several methods for pricing American options, centred on the Longstaff-Schwartz Least-Squares Monte Carlo (LSM) algorithm. It covers GBM and Heston stochastic-volatility path simulation, a Crank-Nicolson finite-difference benchmark, antithetic and control-variate variance reduction, and a full convergence analysis of the LSM estimator.
 
-## Methods
+### Methods
 
-- **Longstaff-Schwartz LSM** with weighted Laguerre polynomial basis (Longstaff & Schwartz 2001)
-- **GBM paths** — exact log-normal discretisation, no Euler error
-- **Heston stochastic volatility** — full-truncation Euler scheme (Lord, Koekkoek & Van Dijk 2010)
-- **Crank-Nicolson finite difference** — tridiagonal PDE solver, O(n) per step, used as benchmark
-- **Antithetic variates** — mirrored normal increments; empirically ~3x variance reduction for ATM puts
-- **European-put control variate** — optimal BS-European adjustment; empirically ~2–3x variance reduction
+- *Longstaff-Schwartz LSM* with weighted Laguerre polynomial basis (Longstaff & Schwartz 2001)
+- *GBM paths* — exact log-normal discretisation, no Euler error
+- *Heston stochastic volatility* — full-truncation Euler scheme (Lord, Koekkoek & Van Dijk 2010)
+- *Crank-Nicolson finite difference* — tridiagonal PDE solver, O(n) per step, used as benchmark
+- *Antithetic variates** — mirrored normal increments; empirically ~3x variance reduction for ATM puts
+- *European-put control variate* — optimal BS-European adjustment; empirically ~2–3x variance reduction
 
-## Key Results
-
-### LSM vs Crank-Nicolson (ATM put: S₀=100, K=100, r=5%, σ=20%, T=1yr)
+#### LSM vs Crank-Nicolson (ATM put: S₀=100, K=100, r=5%, σ=20%, T=1yr)
 
 | Method            | Price  | Uncertainty       |
 |-------------------|--------|-------------------|
@@ -22,7 +20,7 @@ This project implements and benchmarks several methods for pricing American opti
 
 The two methods agree to within 0.05, well within two standard errors of the LSM estimate.
 
-### Variance Reduction (20k paths, 30-trial empirical comparison)
+#### Variance Reduction (20k paths, 30-trial empirical comparison)
 
 | Method              | Empirical VRF |
 |---------------------|---------------|
@@ -31,11 +29,11 @@ The two methods agree to within 0.05, well within two standard errors of the LSM
 
 VRF = (plain variance) / (reduced variance) — how many times fewer paths achieve the same precision.
 
-### Convergence
+#### Convergence
 
 LSM price error decays as 1/√n with respect to path count, consistent with standard Monte Carlo theory. The price stabilises at ~20 time steps; higher polynomial degrees (>3) show no improvement over the paper's default.
 
-## Project Structure
+### Project Structure
 
 ```
 american-option-pricing/
@@ -63,44 +61,12 @@ american-option-pricing/
 └── requirements.txt
 ```
 
-## Usage
+### Limitations
 
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run all tests:
-
-```bash
-pytest tests/
-```
-
-Launch notebooks:
-
-```bash
-jupyter notebook notebooks/
-```
-
-Quick code snippet:
-
-```python
-from src.models.gbm import simulate_paths
-from src.pricing.longstaff_schwartz import lsm_price
-from src.pricing.payoffs import american_put_payoff
-
-paths = simulate_paths(S0=100, r=0.05, sigma=0.2, T=1, n_steps=50, n_paths=100_000, seed=42)
-result = lsm_price(paths, american_put_payoff(K=100), r=0.05, dt=1/50)
-print(result["price"], result["se"])
-```
-
-## Limitations
-
-- **LSM low bias** — backward-induction regression underestimates the continuation value, producing a slightly low price estimate. See Broadie & Glasserman (2004) for the upper-bound dual.
-- **No Heston closed-form benchmark** — the Heston American option has no analytic price; the GBM comparison in notebook 03 is a consistency check, not a validation.
-- **Uniform S grid in Crank-Nicolson** — a log-S grid would give better accuracy near the strike with fewer nodes.
-- **LSM exercise boundary** — the boundary extracted from regression is an approximation; the true critical S* requires solving C(S*) = h(S*) from the regression coefficients.
+- *LSM low bias* — backward-induction regression underestimates the continuation value, producing a slightly low price estimate. See Broadie & Glasserman (2004) for the upper-bound dual.
+- *No Heston closed-form benchmark* — the Heston American option has no analytic price; the GBM comparison in notebook 03 is a consistency check, not a validation.
+- *Uniform S grid in Crank-Nicolson* — a log-S grid would give better accuracy near the strike with fewer nodes.
+- *LSM exercise boundary* — the boundary extracted from regression is an approximation; the true critical S* requires solving C(S*) = h(S*) from the regression coefficients.
 
 ## References
 
