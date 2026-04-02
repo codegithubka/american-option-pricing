@@ -3,7 +3,6 @@ Tests for the Heston stochastic volatility simulator (full-truncation Euler).
 """
 
 import numpy as np
-
 from src.models import heston
 
 
